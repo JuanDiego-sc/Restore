@@ -1,5 +1,6 @@
 using System;
 using System.IO.Compression;
+using API.DTOs;
 using API.Entities;
 
 namespace API.Extensions;
@@ -47,4 +48,42 @@ public static class ProductExtensions
 
         return query;
     }
+
+    public static CreateProductDto ToDto(this Product product){
+        return new CreateProductDto{
+            Name = product.Name,
+            Description = product.Description,
+            Price = product.Price,
+            Type = product.Type,
+            Brand = product.Brand,
+            QuantityInStock = product.QuantityInStock
+        };
+    }
+
+    public static UpdateProductDto ToDto(this Product product, int id){
+        return new UpdateProductDto{
+            Id = id,
+            Name = product.Name,
+            Description = product.Description,
+            Price = product.Price,
+            Type = product.Type,
+            Brand = product.Brand,
+            QuantityInStock = product.QuantityInStock
+        };
+    }
+
+    public static Product ToEntity(this CreateProductDto dto)
+    {
+        return new Product
+        {
+            Name = dto.Name,
+            Description = dto.Description,
+            Price = dto.Price,
+            PictureUrl = dto.PictureUrl!,
+            Type = dto.Type,
+            Brand = dto.Brand,
+            QuantityInStock = dto.QuantityInStock
+        };
+    }
+    
 }

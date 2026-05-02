@@ -199,6 +199,9 @@ namespace API.Data.Migrations
                     b.Property<long>("Price")
                         .HasColumnType("bigint");
 
+                    b.Property<string>("PublicId")
+                        .HasColumnType("text");
+
                     b.Property<int>("QuantityInStock")
                         .HasColumnType("integer");
 
@@ -459,10 +462,12 @@ namespace API.Data.Migrations
                                 .HasColumnType("text");
 
                             b1.Property<int>("ExpMonth")
-                                .HasColumnType("integer");
+                                .HasColumnType("integer")
+                                .HasJsonPropertyName("exp_month");
 
                             b1.Property<int>("ExpYear")
-                                .HasColumnType("integer");
+                                .HasColumnType("integer")
+                                .HasJsonPropertyName("exp_year");
 
                             b1.Property<int>("Last4")
                                 .HasColumnType("integer");
